@@ -1,0 +1,126 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  transition: all 300ms ease-in-out !important;
+}
+
+body {
+  background: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.333) 60%,
+    rgba(2, 58, 87, 0.333) 100%
+  );
+}
+
+body::before {
+  content: "";
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url(images/stardust.png);
+  pointer-events: none;
+  position: fixed;
+}
+
+.slider {
+  position: relative;
+  width: 50%;
+  height: 32vh;
+  margin: 150px auto;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+input[type="radio"] {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  top: 107%;
+  left: 34%;
+  margin: 0 10px;
+  opacity: 0.6;
+  transform: scale(1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+input[type="radio"]:checked {
+  opacity: 1;
+  transform: scale(1.2);
+}
+/* 
+input[type="radio"]:nth-child(5) {
+    margin-right: 0;
+} */
+
+.slider label,
+.slider label img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  object-fit: cover;
+}
+
+.slider label img {
+  opacity: 0.6;
+  /* transition: opacity 0.3 ease ; */
+}
+
+#s1:checked ~ #slider1 img,
+#s2:checked ~ #slider2 img,
+#s3:checked ~ #slider3 img,
+#s4:checked ~ #slider4 img,
+#s5:checked ~ #slider5 img {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+#s1:checked ~ #slider1,
+#s2:checked ~ #slider2,
+#s3:checked ~ #slider3,
+#s4:checked ~ #slider4,
+#s5:checked ~ #slider5 {
+  transform: translate3d(0%, 0, 0px);
+}
+
+#s1:checked ~ #slider2,
+#s2:checked ~ #slider3,
+#s3:checked ~ #slider4,
+#s4:checked ~ #slider5,
+#s5:checked ~ #slider1 {
+  transform: translate3d(40%, 0, -250px);
+}
+
+#s1:checked ~ #slider3,
+#s2:checked ~ #slider4,
+#s3:checked ~ #slider5,
+#s4:checked ~ #slider1,
+#s5:checked ~ #slider2 {
+  transform: translate3d(-40%, 0, -250px);
+}
+
+#s1:checked ~ #slider4,
+#s2:checked ~ #slider5,
+#s3:checked ~ #slider1,
+#s4:checked ~ #slider2,
+#s5:checked ~ #slider3 {
+  transform: translate3d(-20%, 0, -150px);
+}
+
+#s1:checked ~ #slider5,
+#s2:checked ~ #slider1,
+#s3:checked ~ #slider2,
+#s4:checked ~ #slider3,
+#s5:checked ~ #slider4 {
+  transform: translate3d(20%, 0, -150px);
+}
